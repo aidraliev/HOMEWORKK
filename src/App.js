@@ -1,23 +1,17 @@
-import logo from './logo.svg'
-import './App.css'
-import { useEffect, useState } from 'react'
-import { Routes, Route, Link } from 'react-router-dom'
-import Posts from './pages/posts/posts'
-import Home from './pages/home/home'
-import Post from './pages/post/post'
+import React from 'react';
+import Header from './components/Header/Header';
+import Posts from './components/Posts/Posts';
+import Footer from './components/Footer/Footer';
+import './App.css';
 
 function App() {
-	return (
-		<div>
-			<Link to='/'>Home</Link>
-			<Link to='/posts'>Posts</Link>
-			<Routes>
-				<Route path='/' element={<Home />} />
-				<Route path='/posts' element={<Posts />} />
-				<Route path='/posts/:id' element={<Post />} />
-			</Routes>
-		</div>
-	)
+  return (
+    <div className="app">
+      <Header />
+      <Posts />
+      <Footer />
+    </div>
+  );
 }
 
-export default App
+export default App;
