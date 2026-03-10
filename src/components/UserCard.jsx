@@ -1,28 +1,55 @@
-import { Link } from 'react-router-dom'
+import { useFavorites } from '../contexts/FavoritesContext'
 
-function UserCard({ userData }) {
-	if (!userData) return null
+function UserCard({ user }) {
+	const { addFavorite, removeFavorite, isFavorite } = useFavorites()
+
+	if (!user) return null
+
+	const favorite = isFavorite(user.id)
+
+	const handleFavoriteClick = () => {
+		if (favorite) {
+			removeFavorite(user.id)
+			return
+		}
+
+		addFavorite(user)
+	}
 
 	return (
-		<div className='user-card'>
-			<div className='user-card__top'>
-				<h3 className='user-card__name'>{userData.name}</h3>
-				<span className='user-card__id'>ID: {userData.id}</span>
+		<article className='user-card'>
+			<img className='user-card__image' src={user.image} alt={`${user.firstName} ${user.lastName}`} />
+			<div className='user-card__content'>
+				<h3 className='user-card__name'>
+					{user.firstName} {user.lastName}
+				</h3>
+				<p className='user-card__field'>
+					<span className='user-card__field-title'>Имя:</span> {user.firstName}
+				</p>
+				<p className='user-card__field'>
+					<span className='user-card__field-title'>Фамилия:</span> {user.lastName}
+				</p>
+				<p className='user-card__field'>
+					<span className='user-card__field-title'>Возраст:</span> {user.age}
+				</p>
+				<p className='user-card__field'>
+					<span className='user-card__field-title'>Email:</span> {user.email}
+				</p>
+				<p className='user-card__field'>
+					<span className='user-card__field-title'>Телефон:</span> {user.phone}
+				</p>
+				<p className='user-card__field'>
+					<span className='user-card__field-title'>Город:</span> {user.address?.city}
+				</p>
+				<button
+					className={`user-card__button ${favorite ? 'user-card__button_active' : ''}`}
+					type='button'
+					onClick={handleFavoriteClick}
+				>
+					{favorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+				</button>
 			</div>
-
-			<p className='user-card__field'>
-				<b>Username:</b> {userData.username}
-			</p>
-			<p className='user-card__field'>
-				<b>Email:</b> {userData.email}
-			</p>
-			<p className='user-card__field'>
-				<b>Phone:</b> {userData.phone}
-			</p>
-			<Link className='user-card__link' to={`/users/${userData.id}`}>
-				Подробнее
-			</Link>
-		</div>
+		</article>
 	)
 }
 

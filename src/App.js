@@ -1,18 +1,16 @@
-import React, { useEffect, useState } from 'react'
 import './App.css'
 import UsersPage from './pages/UsersPage'
-import UserDetails from './pages/UserDetails'
-import { Routes, Route, Link, Navigate } from 'react-router-dom'
-import SearchPage from './search_objects'
-import SearchDetails from './search_details'
+import FavoritesPage from './pages/FavoritesPage'
+import { Routes, Route } from 'react-router-dom'
+import Header from './components/Header'
 
 function App() {
 	return (
 		<div className='app'>
+			<Header />
 			<Routes>
-				<Route path='/' element={<Navigate to='/objects' replace />} />
-				<Route path='/objects' element={<SearchPage />} />
-				<Route path='/objects/:id' element={<SearchDetails />} />
+				<Route path='/' element={<UsersPage />} />
+				<Route path='/favorites' element={<FavoritesPage />} />
 			</Routes>
 		</div>
 	)
