@@ -1,60 +1,55 @@
 import { useMemo, useState } from 'react'
-import UserCard from '../components/UserCard'
-import { useUsers } from '../contexts/UsersContext'
+import UserCard from '../components/UserCard/UserCard'
+import useDebounce from '../hooks/useDebounce'
+import { useUsersContext } from '../context/UserContext'
 
 function UsersPage() {
-	const { users, search, setSearch, loading, error } = useUsers()
-	const [maxAge, setMaxAge] = useState('')
+	const { users, loading, error } = useUsersContext()
+	const [search, setSearch] = useState('')
+	const debouncedSearch = useDebounce(search, 400)
 
 	const filteredUsers = useMemo(() => {
-		if (maxAge.trim() === '') {
+		const normalizedQuery = debouncedSearch.trim().toLowerCase()
+		if (!normalizedQuery) {
 			return users
 		}
 
-		const parsedAge = Number(maxAge)
-		if (Number.isNaN(parsedAge) || parsedAge < 0) {
-			return users
-		}
-
-		return users.filter(user => user.age <= parsedAge)
-	}, [users, maxAge])
+		return users.filter(user => {
+			const firstName = user.firstName.toLowerCase()
+			const lastName = user.lastName.toLowerCase()
+			return (
+				firstName.includes(normalizedQuery) ||
+				lastName.includes(normalizedQuery)
+			)
+		})
+	}, [users, debouncedSearch])
 
 	return (
-		<section className='catalog'>
-			<h1 className='catalog__title'>Каталог пользователей</h1>
-			<div className='catalog__controls'>
-				<label className='catalog__control'>
-					<span className='catalog__label'>Поиск</span>
+		<section className='users-page'>
+			<h1 className='users-page__title'>Каталог Юзеров</h1>
+
+			<div className='users-page__controls'>
+				<label className='users-page__control'>
 					<input
-						className='catalog__input'
+						className='users-page__input'
 						type='text'
-						placeholder='Введите имя, например John'
+						placeholder='Type first or last name'
 						value={search}
 						onChange={event => setSearch(event.target.value)}
 					/>
 				</label>
-				<label className='catalog__control'>
-					<span className='catalog__label'>Максимальный возраст</span>
-					<input
-						className='catalog__input'
-						type='number'
-						min='0'
-						placeholder='Например 30'
-						value={maxAge}
-						onChange={event => setMaxAge(event.target.value)}
-					/>
-				</label>
 			</div>
 
-			{loading && <p className='catalog__status'>Загрузка...</p>}
-			{error && <p className='catalog__status catalog__status_error'>{error}</p>}
-
+			{loading && <p className='users-page__state'>Loading...</p>}
+			{error && (
+				<p className='users-page__state users-page__state_error'>{error}</p>
+			)}
 			{!loading && !error && filteredUsers.length === 0 && (
-				<p className='catalog__empty'>Пользователи не найдены</p>
+				<p className='users-page__state'>Пользователи не найдены</p>
 			)}
 
 			{!loading && !error && filteredUsers.length > 0 && (
-				<div className='catalog__grid'>
+				<div className='users-page__grid'>
 					{filteredUsers.map(user => (
 						<UserCard key={user.id} user={user} />
 					))}
