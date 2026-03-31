@@ -1,7 +1,13 @@
 function UserCard({ user }) {
+	const avatar = user.image || 'https://dummyjson.com/icon/user/128'
+
 	return (
 		<article className='user-card'>
-			<img className='user-card__image' src={user.image} alt={`${user.firstName} ${user.lastName}`} />
+			<img
+				className='user-card__image'
+				src={avatar}
+				alt={`${user.firstName} ${user.lastName}`}
+			/>
 			<div className='user-card__content'>
 				<p className='user-card__field'>
 					<span className='user-card__label'>First name:</span> {user.firstName}
@@ -15,13 +21,9 @@ function UserCard({ user }) {
 				<p className='user-card__field'>
 					<span className='user-card__label'>Email:</span> {user.email}
 				</p>
-				<p className='user-card__field'>
-					<span className='user-card__label'>Phone:</span> {user.phone}
-				</p>
 			</div>
 		</article>
 	)
 }
 
 export default UserCard
-
